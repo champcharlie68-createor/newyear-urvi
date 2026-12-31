@@ -269,6 +269,91 @@
       opacity: 0;
       transition: opacity 0.6s ease;
     }
+        /* --- Slide 2: Floating Flower Catch Burst --- */
+    .catch-pop {
+      position: fixed;
+      pointer-events: none;
+      font-weight: 700;
+      font-size: 20px;
+      color: #be185d;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.95), 0 0 14px rgba(244, 114, 182, 0.7);
+      z-index: 9999;
+      animation: catchFloatUp 0.95s ease-out forwards;
+      transform: translate(-50%, -50%);
+    }
+
+    @keyframes catchFloatUp {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.7);
+      }
+      50% {
+        opacity: 1;
+        transform: translate(-50%, -115%) scale(1.2);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -175%) scale(1);
+      }
+    }
+
+    /* --- Slide 3: Aesthetic Balloons & Glowing Buttons --- */
+    #screen-3 .balloon {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(252, 231, 243, 0.85)) !important;
+      backdrop-filter: blur(12px) !important;
+      -webkit-backdrop-filter: blur(12px) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.95) !important;
+      box-shadow: 0 12px 28px rgba(219, 39, 119, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+      transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+    }
+
+    #screen-3 .balloon:hover,
+    #screen-3 .balloon:active {
+      transform: translateY(-5px) scale(1.04) !important;
+      box-shadow: 0 16px 34px rgba(236, 72, 153, 0.28) !important;
+    }
+
+    #screen-3 .btn,
+    .btn {
+      background: linear-gradient(135deg, #f472b6 0%, #db2777 100%) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.6) !important;
+      box-shadow: 0 12px 28px rgba(219, 39, 119, 0.35), 0 0 18px rgba(244, 114, 182, 0.35) !important;
+      transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+    }
+
+    #screen-3 .btn:active,
+    .btn:active {
+      transform: scale(0.96) !important;
+    }
+
+    /* --- Slide 6: Glowing Golden Yellow "Happy New Year 2027" --- */
+    .finale-title,
+    #screen-6 h1,
+    #screen-6 h2 {
+      color: #fde047 !important;
+      text-shadow:
+        0 0 10px rgba(253, 224, 71, 0.95),
+        0 0 24px rgba(250, 204, 21, 0.8),
+        0 0 46px rgba(234, 179, 8, 0.65),
+        0 2px 6px rgba(0, 0, 0, 0.45) !important;
+      animation: goldGlowPulse 2.2s ease-in-out infinite alternate !important;
+    }
+
+    @keyframes goldGlowPulse {
+      from {
+        text-shadow:
+          0 0 8px rgba(253, 224, 71, 0.85),
+          0 0 20px rgba(250, 204, 21, 0.65),
+          0 0 36px rgba(234, 179, 8, 0.5);
+      }
+      to {
+        text-shadow:
+          0 0 14px rgba(254, 240, 138, 1),
+          0 0 32px rgba(250, 204, 21, 0.95),
+          0 0 58px rgba(234, 179, 8, 0.8);
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -695,7 +780,23 @@ function stopMusic() {
         finaleBtn.addEventListener('click', function () {
           document.body.classList.add('finale-active');
         });
+      }      // --- Slide 2: Floating aesthetic pop right where you catch a flower ---
+      const flowerArenaEl = document.getElementById('flower-arena');
+      if (flowerArenaEl) {
+        flowerArenaEl.addEventListener('pointerdown', function (e) {
+          const target = e.target;
+          if (target && target !== flowerArenaEl) {
+            const pop = document.createElement('div');
+            pop.className = 'catch-pop';
+            pop.textContent = '✨ Caught! 🌸';
+            pop.style.left = e.clientX + 'px';
+            pop.style.top = e.clientY + 'px';
+            document.body.appendChild(pop);
+            setTimeout(() => pop.remove(), 950);
+          }
+        });
       }
+
     });
   </script>
 </body>
