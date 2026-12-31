@@ -1055,6 +1055,36 @@ function stopMusic() {
       envBox.addEventListener('click', openUrviLetter, true);
       envBox.addEventListener('touchend', openUrviLetter, true);
     }
+        // 3. Slide 5 -> Slide 6: Open Happy New Year 2027 Finale
+    const toFinaleBtn = document.getElementById('to-finale-btn');
+    if (toFinaleBtn) {
+      toFinaleBtn.addEventListener('click', function () {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        const s6 = document.getElementById('screen-6');
+        if (s6) s6.classList.add('active');
+        document.body.classList.add('finale-active');
+      });
+    }
+
+    // 4. Make sure Slide 2 flower petals always fall if the main script stopped
+    const pLayer = document.getElementById('petal-layer');
+    if (pLayer && pLayer.children.length === 0) {
+      const icons = ['🌸', '🌷', '🌺', '💖', '✨'];
+      const dropPetal = () => {
+        if (document.body.classList.contains('finale-active')) return;
+        const p = document.createElement('div');
+        p.className = 'petal';
+        p.textContent = icons[Math.floor(Math.random() * icons.length)];
+        p.style.left = (Math.random() * 100) + 'vw';
+        p.style.fontSize = (16 + Math.random() * 16) + 'px';
+        p.style.animationDuration = (6 + Math.random() * 5) + 's';
+        pLayer.appendChild(p);
+        setTimeout(() => p.remove(), 11000);
+      };
+      for (let i = 0; i < 8; i++) setTimeout(dropPetal, i * 250);
+      setInterval(dropPetal, 500);
+    }
+
   })();
 </script>
 
