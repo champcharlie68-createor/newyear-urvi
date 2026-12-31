@@ -1084,6 +1084,81 @@ function stopMusic() {
       for (let i = 0; i < 8; i++) setTimeout(dropPetal, i * 250);
       setInterval(dropPetal, 500);
     }
+    // 5. Slide 6: Guaranteed Standalone Fireworks on #fw-canvas
+    const fwCanvas = document.getElementById('fw-canvas');
+    if (fwCanvas) {
+      const ctx = fwCanvas.getContext('2d');
+      let fwParticles = [];
+      let fwRunning = false;
+
+      function resizeFw() {
+        fwCanvas.width = window.innerWidth;
+        fwCanvas.height = window.innerHeight;
+      }
+
+      function burst(x, y) {
+        const colors = ['#fde047', '#f472b6', '#fb7185', '#60a5fa', '#a78bfa', '#34d399', '#ffffff'];
+        for (let i = 0; i < 48; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.8 + Math.random() * 4.6;
+          fwParticles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 1,
+            decay: 0.012 + Math.random() * 0.015,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            size: 1.8 + Math.random() * 2.4
+          });
+        }
+      }
+
+      function loopFw() {
+        if (!fwRunning) return;
+        ctx.fillStyle = 'rgba(10, 6, 22, 0.2)';
+        ctx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
+        for (let i = fwParticles.length - 1; i >= 0; i--) {
+          const p = fwParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.045;
+          p.life -= p.decay;
+          if (p.life <= 0) {
+            fwParticles.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = p.life;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(loopFw);
+      }
+
+      function startFw() {
+        if (fwRunning) return;
+        fwRunning = true;
+        resizeFw();
+        window.addEventListener('resize', resizeFw);
+        burst(fwCanvas.width * 0.5, fwCanvas.height * 0.35);
+        setInterval(() => {
+          if (document.body.classList.contains('finale-active')) {
+            burst(
+              fwCanvas.width * (0.15 + Math.random() * 0.7),
+              fwCanvas.height * (0.15 + Math.random() * 0.45)
+            );
+          }
+        }, 900);
+        loopFw();
+      }
+
+      fwCanvas.addEventListener('pointerdown', (e) => burst(e.clientX, e.clientY));
+      const fBtn = document.getElementById('to-finale-btn');
+      if (fBtn) fBtn.addEventListener('click', () => setTimeout(startFw, 80));
+      if (document.body.classList.contains('finale-active')) startFw();
+    }
 
   })();
 </script>
