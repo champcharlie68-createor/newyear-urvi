@@ -1012,6 +1012,51 @@ function stopMusic() {
       
 
     });
-  </script>
+  </script><script>
+  (function () {
+    // 1. Slide 2: Pure Glowing Floating Compliments (6 sentences)
+    const cuteLines = [
+      'Your smile! ✨',
+      'So cute! 💕',
+      'Gotcha, princess! 👑',
+      'Your laugh! 🌸',
+      'My favourite person 🤗',
+      'You gorgeous! 💖'
+    ];
+    let cuteIdx = 0;
+
+    const arena = document.getElementById('flower-arena');
+    if (arena) {
+      arena.addEventListener('pointerdown', function (e) {
+        if (e.target && e.target !== arena) {
+          const pop = document.createElement('div');
+          pop.className = 'catch-pop';
+          pop.textContent = cuteLines[cuteIdx % cuteLines.length];
+          cuteIdx++;
+          pop.style.left = e.clientX + 'px';
+          pop.style.top = e.clientY + 'px';
+          document.body.appendChild(pop);
+          setTimeout(() => pop.remove(), 1300);
+        }
+      }, true);
+    }
+
+    // 2. Slide 5: Touching anywhere on the pink box opens the letter
+    function openUrviLetter() {
+      const env = document.getElementById('envelope-wrap');
+      const letter = document.getElementById('letter-wrap');
+      if (env) env.style.display = 'none';
+      if (letter) letter.style.display = 'block';
+    }
+
+    const envBox = document.getElementById('envelope-wrap');
+    if (envBox) {
+      envBox.style.cursor = 'pointer';
+      envBox.addEventListener('click', openUrviLetter, true);
+      envBox.addEventListener('touchend', openUrviLetter, true);
+    }
+  })();
+</script>
+
 </body>
 </html>
