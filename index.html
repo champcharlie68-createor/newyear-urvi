@@ -6,9 +6,7 @@
   <title>Happy New Year 2027, Princess ✨</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap');
-
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
     body {
       font-family: 'Poppins', sans-serif;
       background: linear-gradient(135deg, #ffe6f0 0%, #fff5f8 50%, #f3e8ff 100%);
@@ -18,9 +16,7 @@
       position: relative;
       user-select: none;
     }
-
     .font-hand { font-family: 'Dancing Script', cursive; }
-
     #music-btn {
       position: fixed;
       top: 14px;
@@ -37,7 +33,6 @@
       box-shadow: 0 4px 12px rgba(244, 114, 182, 0.25);
       backdrop-filter: blur(6px);
     }
-
     .screen {
       position: fixed;
       inset: 0;
@@ -50,9 +45,7 @@
       z-index: 10;
       overflow-y: auto;
     }
-
     .screen.active { display: flex; }
-
     .card {
       background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(10px);
@@ -63,7 +56,6 @@
       box-shadow: 0 18px 40px rgba(190, 24, 93, 0.12);
       border: 1px solid rgba(255, 255, 255, 0.9);
     }
-
     .subtitle {
       font-size: 11px;
       letter-spacing: 2px;
@@ -72,7 +64,6 @@
       margin-bottom: 10px;
       font-weight: 600;
     }
-
     .btn {
       margin-top: 22px;
       background: linear-gradient(135deg, #ec4899, #f43f5e);
@@ -86,16 +77,13 @@
       box-shadow: 0 8px 20px rgba(236, 72, 153, 0.35);
       transition: transform 0.15s ease;
     }
-
     .btn:active { transform: scale(0.95); }
-
     .btn-outline {
       background: #fff;
       color: #be185d;
       border: 2px solid #f472b6;
       box-shadow: none;
     }
-
     /* Slide 2: Catch the Flowers */
     #flower-arena {
       position: relative;
@@ -109,7 +97,6 @@
       border: 2px dashed rgba(244, 114, 182, 0.45);
       overflow: hidden;
     }
-
     .flower {
       position: absolute;
       font-size: 38px;
@@ -118,7 +105,6 @@
       z-index: 5;
       filter: drop-shadow(0 4px 8px rgba(0,0,0,0.12));
     }
-
     .toast {
       position: fixed;
       bottom: 28px;
@@ -137,7 +123,6 @@
       white-space: nowrap;
     }
     .toast.show { opacity: 1; }
-
     /* Slide 3: Balloons */
     .balloon-grid {
       display: grid;
@@ -147,7 +132,6 @@
       width: 100%;
       max-width: 340px;
     }
-
     .balloon {
       background: linear-gradient(145deg, #fb7185, #ec4899);
       color: #fff;
@@ -163,10 +147,8 @@
       font-weight: 600;
       font-size: 14px;
     }
-
     .balloon:active { transform: scale(0.92); }
     .balloon.popped { background: #fce7f3; color: #be185d; border: 2px solid #f9a8d4; box-shadow: none; }
-
     /* Modal */
     #promise-modal {
       position: fixed;
@@ -180,7 +162,6 @@
       backdrop-filter: blur(4px);
     }
     #promise-modal.open { display: flex; }
-
     /* Slide 4: Dodge buttons */
     .btn-row {
       display: flex;
@@ -192,12 +173,10 @@
       position: relative;
       width: 100%;
     }
-
     #no-btn {
       position: relative;
       transition: left 0.2s ease, top 0.2s ease;
     }
-
     /* Slide 5: Letter */
     .letter-box {
       background: #fffdf7;
@@ -212,13 +191,11 @@
       box-shadow: inset 0 0 20px rgba(243, 226, 199, 0.35);
       margin-top: 14px;
     }
-
     /* Slide 6: Fireworks */
     #screen-6 {
       background: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 60%, #020617 100%);
       color: #fff;
     }
-
     #fw-canvas {
       position: fixed;
       inset: 0;
@@ -227,7 +204,6 @@
       z-index: 1;
       pointer-events: auto;
     }
-
     .finale-content {
       position: relative;
       z-index: 10;
@@ -235,22 +211,72 @@
       padding: 20px;
       max-width: 440px;
     }
-
     .finale-text {
       font-size: 26px;
       line-height: 1.5;
       color: #ffe4e6;
       text-shadow: 0 0 18px rgba(244, 114, 182, 0.75);
+    }    
+        /* Ambient Falling Flower Shower */
+    #petal-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 2;
+    }
+    .petal {
+      position: fixed;
+      top: -40px;
+      pointer-events: none;
+      user-select: none;
+      opacity: 0.85;
+      filter: drop-shadow(0 3px 6px rgba(236, 72, 153, 0.2));
+      animation: petalFall linear forwards;
+    }
+    @keyframes petalFall {
+      0% {
+        transform: translateY(-10vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% { opacity: 0.9; }
+      90% { opacity: 0.85; }
+      100% {
+        transform: translateY(112vh) translateX(var(--drift, 40px)) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    /* Soft Romantic Glass Glow */
+    body {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255, 192, 203, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(216, 180, 254, 0.5) 0%, transparent 45%),
+        linear-gradient(135deg, #ffe4ec 0%, #fff5f8 48%, #f3e8ff 100%) !important;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.82) !important;
+      backdrop-filter: blur(16px) !important;
+      -webkit-backdrop-filter: blur(16px) !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.95) !important;
+      box-shadow: 0 22px 50px rgba(219, 39, 119, 0.16), 0 0 0 1px rgba(244, 114, 182, 0.12) !important;
+    }
+    .btn {
+      box-shadow: 0 10px 26px rgba(236, 72, 153, 0.4) !important;
+    }
+    /* Hide petals during the dark fireworks finale */
+    #screen-6.active ~ #petal-layer,
+    body.finale-active #petal-layer {
+      opacity: 0;
+      transition: opacity 0.6s ease;
     }
   </style>
 </head>
 <body>
   <div id="yt-player" style="position:fixed; width:1px; height:1px; opacity:0.001; pointer-events:none; bottom:0; left:0;"></div>
   <script src="https://www.youtube.com/iframe_api"></script>
-
+  <div id="petal-layer"></div>
   <button id="music-btn" type="button">🎵 Play Music</button>
   <div id="toast" class="toast"></div>
-
   <!-- Slide 1: Welcome -->
   <section id="screen-1" class="screen active">
     <div class="card">
@@ -262,7 +288,6 @@
       <button id="start-btn" class="btn" type="button">Open Your Surprise ✨</button>
     </div>
   </section>
-
   <!-- Slide 2: Catch the Flowers -->
   <section id="screen-2" class="screen">
     <div class="subtitle">Mini Game 1 of 3</div>
@@ -272,7 +297,6 @@
     </p>
     <div id="flower-arena"></div>
   </section>
-
   <!-- Slide 3: Pop the Heart Balloons -->
   <section id="screen-3" class="screen">
     <div class="card">
@@ -288,7 +312,6 @@
       <button id="to-s4-btn" class="btn" type="button" style="display:none;">Next Surprise ➜</button>
     </div>
   </section>
-
   <!-- Promise Popup Modal -->
   <div id="promise-modal">
     <div class="card" style="padding: 26px 22px;">
@@ -297,7 +320,6 @@
       <button id="close-modal" class="btn" type="button">Aww, okay! 💖</button>
     </div>
   </div>
-
   <!-- Slide 4: Do You Love Me? -->
   <section id="screen-4" class="screen">
     <div class="card">
@@ -311,7 +333,6 @@
       </div>
     </div>
   </section>
-
   <!-- Slide 5: Love Letter -->
   <section id="screen-5" class="screen">
     <div class="card" style="max-width: 480px;">
@@ -339,7 +360,6 @@
       </div>
     </div>
   </section>
-
   <!-- Slide 6: Grand Finale Fireworks -->
   <section id="screen-6" class="screen">
     <canvas id="fw-canvas"></canvas>
@@ -364,7 +384,6 @@
       </p>
     </div>
   </section>
-
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       // --- Gentle Soothing Felt-Piano Audio ---
@@ -394,7 +413,6 @@
           audioCtx.resume();
         }
       }
-
       function playNote(freq, duration) {
         if (!audioCtx || !masterGain) return;
         const now = audioCtx.currentTime;
@@ -410,7 +428,6 @@
         osc.start(now);
         osc.stop(now + duration + 0.1);
       }
-
       // Warm Fmaj7 -> Em7 -> Dm7 -> Cmaj7 progression
       const chords = [
         [174.61, 220.00, 261.63, 329.63],
@@ -424,7 +441,6 @@ let ytReady = false;
 const YT_VIDEO_ID = 'HF-4MEkBvDQ';
 const YT_START = 31; // 0:31
 const YT_END = 90;   // 1:30
-
 window.onYouTubeIframeAPIReady = function () {
   ytPlayer = new YT.Player('yt-player', {
     height: '1',
@@ -451,7 +467,6 @@ window.onYouTubeIframeAPIReady = function () {
     }
   });
 };
-
 function startMusic() {
   isPlaying = true;
   musicBtn.textContent = '🔊 Mute';
@@ -460,7 +475,6 @@ function startMusic() {
     ytPlayer.playVideo();
   }
 }
-
 function stopMusic() {
   isPlaying = false;
   musicBtn.textContent = '🎵 Play Music';
@@ -468,12 +482,10 @@ function stopMusic() {
     ytPlayer.pauseVideo();
   }
 }
-
       musicBtn.addEventListener('click', function () {
         if (isPlaying) stopMusic();
         else startMusic();
       });
-
       // --- Screen Navigation ---
       function showScreen(num) {
         document.querySelectorAll('.screen').forEach(function (s) {
@@ -482,47 +494,40 @@ function stopMusic() {
         const target = document.getElementById('screen-' + num);
         if (target) target.classList.add('active');
       }
-
       function showToast(msg) {
         const t = document.getElementById('toast');
         t.textContent = msg;
         t.classList.add('show');
         setTimeout(() => t.classList.remove('show'), 1500);
       }
-
       // Slide 1
       document.getElementById('start-btn').addEventListener('click', function () {
         startMusic();
         showScreen(2);
         initFlowers();
       });
-
       // Slide 2: Fast Running Flowers
       let flowerCaught = 0;
       let flowerLoop = null;
       const compliments = ['So cute!', 'Your smile!', 'Got one! 🌸', 'Nice catch!', 'My Princess!'];
       const flowerEmojis = ['🌸', '🌷', '🌺', '🌹', '🌻'];
-
       function initFlowers() {
         const arena = document.getElementById('flower-arena');
         arena.innerHTML = '';
         flowerCaught = 0;
         document.getElementById('flower-count').textContent = '0';
-
         function moveFlower(el) {
           const maxX = Math.max(20, arena.clientWidth - 52);
           const maxY = Math.max(20, arena.clientHeight - 52);
           el.style.left = Math.floor(Math.random() * maxX) + 'px';
           el.style.top = Math.floor(Math.random() * maxY) + 'px';
         }
-
         flowerEmojis.forEach(function (emoji, idx) {
           const el = document.createElement('div');
           el.className = 'flower';
           el.textContent = emoji;
           arena.appendChild(el);
           moveFlower(el);
-
           el.addEventListener('click', function (e) {
             e.stopPropagation();
             if (el.dataset.caught) return;
@@ -539,7 +544,6 @@ function stopMusic() {
             }
           });
         });
-
         if (flowerLoop) clearInterval(flowerLoop);
         flowerLoop = setInterval(function () {
           arena.querySelectorAll('.flower').forEach(function (el) {
@@ -547,7 +551,6 @@ function stopMusic() {
           });
         }, 880);
       }
-
       // Slide 3: Balloons & Promises
       const promises = [
         'I promise to always keep you stocked with waffles, pizza, and cold coffee😋—and to never ask, "pillu tula kharach khaych aahe ka🫣?" when you\'re craving a treat. (tumchya treat madhun chupke chupke thoda thoda mi pn khanar haan🤭.)',
@@ -556,7 +559,6 @@ function stopMusic() {
         'I promise to love💋 you on the easy days, hold you on the hard days, and still laugh at your most bkwas and panchat jokes!😭 Out of all 365 days ahead, I promise to choose you, and keep choosing you❤️—(even when tumhi majhe blanket chorla tari suddha)'
       ];
       let poppedCount = 0;
-
       document.querySelectorAll('.balloon').forEach(function (b) {
         b.addEventListener('click', function () {
           const idx = Number(b.dataset.idx);
@@ -573,15 +575,12 @@ function stopMusic() {
           document.getElementById('promise-modal').classList.add('open');
         });
       });
-
       document.getElementById('close-modal').addEventListener('click', function () {
         document.getElementById('promise-modal').classList.remove('open');
       });
-
       document.getElementById('to-s4-btn').addEventListener('click', function () {
         showScreen(4);
       });
-
       // Slide 4: Dodge messages
       const dodgeLines = [
         'Not allowed,bebuu🤭',
@@ -599,11 +598,9 @@ function stopMusic() {
         noBtn.style.left = dx + 'px';
         noBtn.style.top = dy + 'px';
       });
-
       document.getElementById('yes-btn').addEventListener('click', function () {
         showScreen(5);
       });
-
       // Slide 5: Love Letter
       document.getElementById('open-letter-btn').addEventListener('click', function () {
         document.getElementById('envelope-wrap').style.display = 'none';
@@ -614,7 +611,6 @@ function stopMusic() {
         showScreen(6);
         startFireworks();
       });
-
       // Slide 6: Fireworks
       function startFireworks() {
         const canvas = document.getElementById('fw-canvas');
@@ -625,10 +621,8 @@ function stopMusic() {
         }
         resize();
         window.addEventListener('resize', resize);
-
         const particles = [];
         const colors = ['#f472b6', '#fb7185', '#fcd34d', '#a78bfa', '#67e8f9', '#ffffff'];
-
         function burst(x, y) {
           for (let i = 0; i < 42; i++) {
             const angle = (Math.PI * 2 * i) / 42 + Math.random() * 0.2;
@@ -642,15 +636,12 @@ function stopMusic() {
             });
           }
         }
-
         canvas.addEventListener('click', function (e) {
           burst(e.clientX, e.clientY);
         });
-
         setInterval(() => {
           burst(Math.random() * canvas.width, Math.random() * canvas.height * 0.65);
         }, 950);
-
         function animate() {
           ctx.fillStyle = 'rgba(15, 23, 42, 0.2)';
           ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -674,6 +665,36 @@ function stopMusic() {
           requestAnimationFrame(animate);
         }
         animate();
+      }      // --- Ambient Background Flower Shower ---
+      const petalLayer = document.getElementById('petal-layer');
+      const showerIcons = ['🌸', '🌷', '🌺', '💮', '🌹', '✨'];
+      function spawnPetal() {
+        if (!petalLayer || document.body.classList.contains('finale-active')) return;
+        const p = document.createElement('div');
+        p.className = 'petal';
+        p.textContent = showerIcons[Math.floor(Math.random() * showerIcons.length)];
+        const size = 16 + Math.random() * 18;
+        const left = Math.random() * 100;
+        const duration = 6 + Math.random() * 6;
+        const drift = (Math.random() - 0.5) * 140;
+        p.style.left = left + 'vw';
+        p.style.fontSize = size + 'px';
+        p.style.animationDuration = duration + 's';
+        p.style.setProperty('--drift', drift + 'px');
+        petalLayer.appendChild(p);
+        setTimeout(() => p.remove(), duration * 1000 + 200);
+      }
+      // Start shower immediately
+      for (let i = 0; i < 10; i++) {
+        setTimeout(spawnPetal, i * 250);
+      }
+      setInterval(spawnPetal, 450);
+      // Hide petals cleanly when entering Slide 6 fireworks
+      const finaleBtn = document.getElementById('to-finale-btn');
+      if (finaleBtn) {
+        finaleBtn.addEventListener('click', function () {
+          document.body.classList.add('finale-active');
+        });
       }
     });
   </script>
