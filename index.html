@@ -1,579 +1,681 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Happy New Year 2027, My Princess! ✨</title>
-    <!-- Romantic Google Fonts with crisp system fallbacks -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Pacifico&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-    <style>
-        /* Reset & Base Styles */
-        *, *::before, *::after {
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027, Princess ✨</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap');
 
-        html, body {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #ffe4e6 0%, #fce7f3 38%, #fef3c7 78%, #fff1f2 100%);
-            color: #4c1d24;
-            transition: background 0.9s ease;
-        }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
-        body.midnight {
-            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
-            color: #ffffff;
-        }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffe6f0 0%, #fff5f8 50%, #f3e8ff 100%);
+      color: #4a2c3d;
+      min-height: 100vh;
+      overflow: hidden;
+      position: relative;
+      user-select: none;
+    }
 
-        .font-display {
-            font-family: 'Pacifico', 'Brush Script MT', cursive;
-        }
+    .font-hand { font-family: 'Dancing Script', cursive; }
 
-        .font-hand {
-            font-family: 'Dancing Script', 'Segoe Script', cursive;
-        }
+    #music-btn {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 9999;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid #f472b6;
+      color: #be185d;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(244, 114, 182, 0.25);
+      backdrop-filter: blur(6px);
+    }
 
-        /* Background Floating Petals Layer (Never blocks taps) */
-        #petal-layer {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-            transition: opacity 0.8s ease;
-        }
+    .screen {
+      position: fixed;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      z-index: 10;
+      overflow-y: auto;
+    }
 
-        .bg-petal {
-            position: absolute;
-            top: -40px;
-            opacity: 0.65;
-            pointer-events: none;
-            animation: drift linear infinite;
-        }
+    .screen.active { display: flex; }
 
-        @keyframes drift {
-            0% { transform: translateY(-5vh) translateX(0) rotate(0deg); opacity: 0; }
-            12% { opacity: 0.72; }
-            88% { opacity: 0.72; }
-            100% { transform: translateY(110vh) translateX(35px) rotate(360deg); opacity: 0; }
-        }
+    .card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      padding: 32px 24px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 18px 40px rgba(190, 24, 93, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
 
-        /* Prominent Floating Music Pill Button */
-        #music-btn {
-            position: fixed;
-            top: 14px;
-            right: 14px;
-            z-index: 120;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            background: rgba(255, 255, 255, 0.94);
-            color: #be123c;
-            border: 2px solid #fecdd3;
-            border-radius: 9999px;
-            padding: 0.55rem 1.05rem;
-            font-size: 0.88rem;
-            font-weight: 700;
-            font-family: inherit;
-            cursor: pointer;
-            box-shadow: 0 8px 20px rgba(244, 63, 94, 0.22);
-            transition: transform 0.2s ease, background 0.2s ease;
-        }
+    .subtitle {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #db2777;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
 
-        #music-btn:hover {
-            transform: scale(1.05);
-        }
+    .btn {
+      margin-top: 22px;
+      background: linear-gradient(135deg, #ec4899, #f43f5e);
+      color: #fff;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.35);
+      transition: transform 0.15s ease;
+    }
 
-        #music-btn:active {
-            transform: scale(0.96);
-        }
+    .btn:active { transform: scale(0.95); }
 
-        body.midnight #music-btn {
-            background: rgba(30, 41, 59, 0.88);
-            color: #fde047;
-            border-color: rgba(253, 224, 71, 0.5);
-        }
+    .btn-outline {
+      background: #fff;
+      color: #be185d;
+      border: 2px solid #f472b6;
+      box-shadow: none;
+    }
 
-        /* Strict Zero-Overlap Screen System */
-        .screen {
-            display: none;
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 10;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 1.25rem;
-            padding-top: 4rem;
-            overflow-y: auto;
-        }
+    /* Slide 2: Catch the Flowers */
+    #flower-arena {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      height: 56vh;
+      min-height: 300px;
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.45);
+      border-radius: 24px;
+      border: 2px dashed rgba(244, 114, 182, 0.45);
+      overflow: hidden;
+    }
 
-        .screen.active {
-            display: flex;
-            animation: screenFadeIn 0.4s ease-out;
-        }
+    .flower {
+      position: absolute;
+      font-size: 38px;
+      cursor: pointer;
+      transition: left 0.24s ease-out, top 0.24s ease-out, transform 0.15s;
+      z-index: 5;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.12));
+    }
 
-        @keyframes screenFadeIn {
-            from { opacity: 0; transform: translateY(14px) scale(0.98); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #be185d;
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
 
-        /* Dreamy Glass Card */
-        .card {
-            position: relative;
-            z-index: 10;
-            width: 100%;
-            max-width: 460px;
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 2px solid rgba(255, 255, 255, 0.96);
-            border-radius: 28px;
-            padding: 2rem 1.5rem;
-            text-align: center;
-            box-shadow: 0 20px 45px rgba(244, 114, 182, 0.22), 0 4px 12px rgba(251, 191, 36, 0.14);
-        }
+    /* Slide 3: Balloons */
+    .balloon-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 20px;
+      width: 100%;
+      max-width: 340px;
+    }
 
-        /* Buttons */
-        .btn-primary {
-            position: relative;
-            z-index: 20;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.4rem;
-            background: linear-gradient(135deg, #fb7185 0%, #f43f5e 52%, #ec4899 100%);
-            color: #ffffff;
-            border: none;
-            border-radius: 9999px;
-            padding: 0.95rem 2rem;
-            font-size: 1.05rem;
-            font-weight: 700;
-            font-family: inherit;
-            cursor: pointer;
-            box-shadow: 0 10px 25px rgba(244, 63, 94, 0.35), 0 0 18px rgba(251, 113, 133, 0.45);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
+    .balloon {
+      background: linear-gradient(145deg, #fb7185, #ec4899);
+      color: #fff;
+      border-radius: 50% 50% 45% 45%;
+      height: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(236, 72, 153, 0.3);
+      transition: transform 0.2s, opacity 0.3s;
+      font-weight: 600;
+      font-size: 14px;
+    }
 
-        .btn-primary:hover {
-            transform: translateY(-2px) scale(1.03);
-            box-shadow: 0 14px 28px rgba(244, 63, 94, 0.45), 0 0 24px rgba(251, 113, 133, 0.6);
-        }
+    .balloon:active { transform: scale(0.92); }
+    .balloon.popped { background: #fce7f3; color: #be185d; border: 2px solid #f9a8d4; box-shadow: none; }
 
-        .btn-primary:active {
-            transform: translateY(1px) scale(0.97);
-        }
+    /* Modal */
+    #promise-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 44, 61, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 500;
+      backdrop-filter: blur(4px);
+    }
+    #promise-modal.open { display: flex; }
 
-        .btn-secondary {
-            position: relative;
-            z-index: 20;
-            background: #ffffff;
-            color: #64748b;
-            border: 2px solid #fecdd3;
-            border-radius: 9999px;
-            padding: 0.85rem 1.5rem;
-            font-size: 0.95rem;
-            font-weight: 700;
-            font-family: inherit;
-            cursor: pointer;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-        }
+    /* Slide 4: Dodge buttons */
+    .btn-row {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      align-items: center;
+      margin-top: 22px;
+      min-height: 90px;
+      position: relative;
+      width: 100%;
+    }
 
-        .btn-gold {
-            position: relative;
-            z-index: 20;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 55%, #d97706 100%);
-            color: #ffffff;
-            border: none;
-            border-radius: 9999px;
-            padding: 0.95rem 2rem;
-            font-size: 1.05rem;
-            font-weight: 700;
-            font-family: inherit;
-            cursor: pointer;
-            box-shadow: 0 10px 25px rgba(245, 158, 11, 0.4);
-            transition: transform 0.2s ease;
-        }
+    #no-btn {
+      position: relative;
+      transition: left 0.2s ease, top 0.2s ease;
+    }
 
-        .btn-gold:hover {
-            transform: translateY(-2px) scale(1.03);
-        }
+    /* Slide 5: Letter */
+    .letter-box {
+      background: #fffdf7;
+      border: 1px solid #f3e2c7;
+      border-radius: 18px;
+      padding: 24px 20px;
+      max-height: 58vh;
+      overflow-y: auto;
+      text-align: left;
+      line-height: 1.75;
+      color: #5c3a46;
+      box-shadow: inset 0 0 20px rgba(243, 226, 199, 0.35);
+      margin-top: 14px;
+    }
 
-        @keyframes pulseHeart {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.12); }
-        }
+    /* Slide 6: Fireworks */
+    #screen-6 {
+      background: radial-gradient(circle at top, #1e1b4b 0%, #0f172a 60%, #020617 100%);
+      color: #fff;
+    }
 
-        .pulse-heart {
-            animation: pulseHeart 1.8s ease-in-out infinite;
-            display: inline-block;
-        }
+    #fw-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: auto;
+    }
 
-        /* ==================== STAGE 2: RUNNING FLOWERS ==================== */
-        .flower-header {
-            position: relative;
-            z-index: 20;
-            background: rgba(255, 255, 255, 0.94);
-            border: 2px solid #ffffff;
-            border-radius: 9999px;
-            padding: 0.65rem 1.4rem;
-            font-weight: 700;
-            color: #e11d48;
-            box-shadow: 0 8px 20px rgba(244, 114, 182, 0.22);
-            margin-bottom: 0.6rem;
-        }
+    .finale-content {
+      position: relative;
+      z-index: 10;
+      pointer-events: none;
+      padding: 20px;
+      max-width: 440px;
+    }
 
-        #flower-arena {
-            position: relative;
-            z-index: 15;
-            width: 100%;
-            max-width: 500px;
-            height: 350px;
-            background: rgba(255, 255, 255, 0.58);
-            border: 2px dashed #fda4af;
-            border-radius: 26px;
-            overflow: hidden;
-            margin-bottom: 1rem;
-            touch-action: manipulation;
-        }
-
-        .catch-flower {
-            position: absolute;
-            z-index: 20;
-            font-size: 2.55rem;
-            line-height: 1;
-            background: transparent;
-            border: none;
-            padding: 10px;
-            cursor: pointer;
-            user-select: none;
-            transition: left 0.24s ease-out, top 0.24s ease-out, transform 0.15s ease;
-        }
-
-        .catch-flower:hover {
-            transform: scale(1.18);
-        }
-
-        /* Sparkle Burst & Compliment Toast */
-        .sparkle-burst {
-            position: fixed;
-            pointer-events: none;
-            z-index: 130;
-            font-size: 1.25rem;
-            animation: burstOut 0.65s ease-out forwards;
-        }
-
-        @keyframes burstOut {
-            0% { transform: translate(-50%, -50%) scale(0.6); opacity: 1; }
-            100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0); opacity: 0; }
-        }
-
-        .compliment-pop {
-            position: fixed;
-            pointer-events: none;
-            z-index: 135;
-            font-family: 'Pacifico', cursive;
-            font-size: 1.22rem;
-            color: #e11d48;
-            text-shadow: 0 2px 10px rgba(255, 255, 255, 0.95);
-            animation: floatUpFade 1.15s ease-out forwards;
-            white-space: nowrap;
-        }
-
-        @keyframes floatUpFade {
-            0% { opacity: 0; transform: translate(-50%, 0) scale(0.75); }
-            25% { opacity: 1; transform: translate(-50%, -22px) scale(1.08); }
-            100% { opacity: 0; transform: translate(-50%, -62px) scale(0.95); }
-        }
-
-        /* ==================== STAGE 3: HEART BALLOONS & PROMISE MODAL ==================== */
-        .balloon-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1rem;
-            width: 100%;
-            margin: 1.25rem 0;
-        }
-
-        .balloon-btn {
-            position: relative;
-            z-index: 15;
-            background: rgba(255, 241, 242, 0.94);
-            border: 2px solid #fecdd3;
-            border-radius: 22px;
-            padding: 1.1rem 0.75rem;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 112px;
-            box-shadow: 0 8px 18px rgba(244, 114, 182, 0.16);
-            transition: transform 0.2s ease, background 0.3s ease;
-        }
-
-        .balloon-btn:hover {
-            transform: translateY(-4px);
-        }
-
-        .balloon-btn.popped {
-            background: #ffffff;
-            border-color: #fde68a;
-        }
-
-        .balloon-icon {
-            font-size: 2.7rem;
-            line-height: 1.1;
-            animation: pulseHeart 2.2s ease-in-out infinite;
-        }
-
-        /* Promise Modal Overlay */
-        #promise-modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 140;
-            background: rgba(76, 29, 36, 0.48);
-            backdrop-filter: blur(6px);
-            -webkit-backdrop-filter: blur(6px);
-            align-items: center;
-            justify-content: center;
-            padding: 1.25rem;
-        }
-
-        #promise-modal.open {
-            display: flex;
-            animation: screenFadeIn 0.25s ease-out;
-        }
-
-        .promise-card {
-            width: 100%;
-            max-width: 420px;
-            background: linear-gradient(180deg, #fffdf9 0%, #fff1f2 100%);
-            border: 3px solid #fecdd3;
-            border-radius: 26px;
-            padding: 1.85rem 1.5rem;
-            text-align: center;
-            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.25);
-        }
-
-        /* ==================== STAGE 4: PLAYFUL QUESTION ==================== */
-        #question-buttons {
-            position: relative;
-            width: 100%;
-            height: 155px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            gap: 0.75rem;
-            margin-top: 0.85rem;
-        }
-
-        #btn-no {
-            position: relative;
-            transition: left 0.18s ease, top 0.18s ease;
-        }
-
-        /* ==================== STAGE 5: ENVELOPE & LOVE LETTER ==================== */
-        .envelope-btn {
-            background: linear-gradient(145deg, #fecdd3 0%, #fda4af 100%);
-            border: 3px solid #ffffff;
-            border-radius: 26px;
-            width: 245px;
-            height: 170px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 18px 36px rgba(244, 63, 94, 0.25);
-            transition: transform 0.25s ease;
-            margin: 1.4rem auto;
-        }
-
-        .envelope-btn:hover {
-            transform: scale(1.05) translateY(-4px);
-        }
-
-        .letter-box {
-            background: linear-gradient(180deg, #fffdf9 0%, #fff7ed 100%);
-            border: 2px solid #fde68a;
-            border-radius: 24px;
-            padding: 1.75rem 1.5rem;
-            text-align: left;
-            max-height: 75vh;
-            overflow-y: auto;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
-        }
-
-        .letter-box p {
-            margin: 0 0 0.9rem 0;
-            font-size: 1.28rem;
-            line-height: 1.55;
-            color: #3f272b;
-        }
-
-        /* ==================== STAGE 6: FIREWORKS FINALE ==================== */
-        #fireworks-canvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            display: block;
-            cursor: crosshair;
-        }
-
-        .finale-overlay {
-            position: relative;
-            z-index: 10;
-            text-align: center;
-            max-width: 560px;
-            width: 100%;
-            padding: 1rem 1.25rem;
-            max-height: 92vh;
-            overflow-y: auto;
-            pointer-events: none;
-        }
-
-        .finale-overlay button {
-            pointer-events: auto;
-        }
-
-        .finale-heading {
-            font-family: 'Pacifico', cursive;
-            font-size: clamp(1.9rem, 5.5vw, 3rem);
-            color: #fde047;
-            text-shadow: 0 0 22px rgba(251, 191, 36, 0.8), 0 4px 12px rgba(0, 0, 0, 0.7);
-            margin: 0 0 0.65rem 0;
-            line-height: 1.25;
-        }
-
-        .poetic-lines {
-            font-family: 'Dancing Script', cursive;
-            font-size: clamp(1.35rem, 3.8vw, 1.7rem);
-            line-height: 1.48;
-            color: #fff1f2;
-            text-shadow: 0 0 14px rgba(244, 114, 182, 0.65), 0 2px 8px rgba(0, 0, 0, 0.85);
-            margin: 0 0 1.2rem 0;
-            font-weight: 700;
-        }
-
-        .poetic-lines span {
-            display: block;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-    </style>
+    .finale-text {
+      font-size: 26px;
+      line-height: 1.5;
+      color: #ffe4e6;
+      text-shadow: 0 0 18px rgba(244, 114, 182, 0.75);
+    }
+  </style>
 </head>
 <body>
+  <div id="yt-player" style="position:fixed; width:1px; height:1px; opacity:0.001; pointer-events:none; bottom:0; left:0;"></div>
+  <script src="https://www.youtube.com/iframe_api"></script>
 
-    <!--
-        OPTIONAL: Want the original MP3 song?
-        Drop your MP3 file (e.g. "until_i_found_you.mp3") in the same folder as this HTML file
-        and paste its filename inside src="" below.
-        When src="" is empty, the built-in romantic slow-waltz Web Audio API melody plays automatically!
-    -->
-    <audio id="custom-audio" loop preload="auto" src=""></audio>
+  <button id="music-btn" type="button">🎵 Play Music</button>
+  <div id="toast" class="toast"></div>
 
-    <!-- Background Decorative Petals -->
-    <div id="petal-layer"></div>
+  <!-- Slide 1: Welcome -->
+  <section id="screen-1" class="screen active">
+    <div class="card">
+      <div style="font-size: 52px; margin-bottom: 10px;">💐</div>
+      <div class="subtitle">A Little New Year Surprise</div>
+      <p class="font-hand" style="font-size: 28px; color: #be185d; line-height: 1.45;">
+        Dear Princess, I made a little surprise for you, I hope this will bring your smile back💝🫣
+      </p>
+      <button id="start-btn" class="btn" type="button">Open Your Surprise ✨</button>
+    </div>
+  </section>
 
-    <!-- Prominent Floating Music Toggle Button -->
-    <button id="music-btn" type="button" aria-label="Play or mute music">🎵 Play Music</button>
+  <!-- Slide 2: Catch the Flowers -->
+  <section id="screen-2" class="screen">
+    <div class="subtitle">Mini Game 1 of 3</div>
+    <h2 style="font-size: 22px; color: #9d174d;">Catch 5 Running Flowers!</h2>
+    <p style="font-size: 13px; color: #6b4c5e; margin-top: 4px;">
+      They’re a little fast—catch them! (<span id="flower-count">0</span>/5)
+    </p>
+    <div id="flower-arena"></div>
+  </section>
 
-    <!-- ==================== STAGE 1: WELCOME ==================== -->
-    <section id="stage-1" class="screen active">
-        <div class="card">
-            <div style="font-size: 3.4rem; margin-bottom: 0.7rem;" class="pulse-heart">💐</div>
-            <p style="font-size: 0.78rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #f43f5e; margin: 0 0 0.55rem 0;">
-                A Little New Year Surprise
-            </p>
-            <h1 class="font-hand" style="font-size: clamp(1.75rem, 5.2vw, 2.25rem); color: #e11d48; margin: 0 0 1.35rem 0; line-height: 1.35; font-weight: 700;">
-                Dear Princess, I made a little surprise for you, I hope this will bring your smile back💝🫣
-            </h1>
-            <button id="btn-start" type="button" class="btn-primary">
-                Open Your Surprise ✨
-            </button>
+  <!-- Slide 3: Pop the Heart Balloons -->
+  <section id="screen-3" class="screen">
+    <div class="card">
+      <div class="subtitle">Mini Game 2 of 3</div>
+      <h2 style="font-size: 21px; color: #9d174d;">Pop the 4 Heart Balloons</h2>
+      <p style="font-size: 13px; color: #6b4c5e; margin-top: 4px;">Each balloon hides a 2027 promise for you 💌</p>
+      <div class="balloon-grid" style="margin-left:auto; margin-right:auto;">
+        <div class="balloon" data-idx="0">💗<br><span>#1</span></div>
+        <div class="balloon" data-idx="1">💖<br><span>#2</span></div>
+        <div class="balloon" data-idx="2">💕<br><span>#3</span></div>
+        <div class="balloon" data-idx="3">💓<br><span>#4</span></div>
+      </div>
+      <button id="to-s4-btn" class="btn" type="button" style="display:none;">Next Surprise ➜</button>
+    </div>
+  </section>
+
+  <!-- Promise Popup Modal -->
+  <div id="promise-modal">
+    <div class="card" style="padding: 26px 22px;">
+      <div class="subtitle" id="modal-title">Promise #1</div>
+      <p id="modal-text" style="font-size: 14.5px; line-height: 1.65; color: #4a2c3d; margin-top: 8px;"></p>
+      <button id="close-modal" class="btn" type="button">Aww, okay! 💖</button>
+    </div>
+  </div>
+
+  <!-- Slide 4: Do You Love Me? -->
+  <section id="screen-4" class="screen">
+    <div class="card">
+      <div style="font-size: 48px; margin-bottom: 8px;">🥺👉👈</div>
+      <div class="subtitle">One Tiny Question</div>
+      <h2 class="font-hand" style="font-size: 32px; color: #be185d;">Do you love me?</h2>
+      <p id="dodge-msg" style="min-height: 24px; font-size: 14px; color: #e11d48; font-weight: 600; margin-top: 8px;"></p>
+      <div class="btn-row">
+        <button id="yes-btn" class="btn" type="button" style="margin-top:0;">Yes, forever! ❤️</button>
+        <button id="no-btn" class="btn btn-outline" type="button" style="margin-top:0;">Let me think...</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: Love Letter -->
+  <section id="screen-5" class="screen">
+    <div class="card" style="max-width: 480px;">
+      <div class="subtitle">For You, My Love</div>
+      <div id="envelope-wrap">
+        <div style="font-size: 64px; margin: 12px 0;">💌</div>
+        <p style="font-size: 14px; color: #6b4c5e;">I wrote something from my heart for you.</p>
+        <button id="open-letter-btn" class="btn" type="button">Open the Letter 💗</button>
+      </div>
+      <div id="letter-wrap" style="display:none;">
+        <div class="letter-box">
+          <p class="font-hand" style="font-size: 24px; color: #be185d; margin-bottom: 10px;">My Dearest Urvi,</p>
+          <p style="font-size: 14px;">
+            As we step into 2027, I just wanted to pause and tell you how ridiculously lucky I am to have you in my life. You make ordinary days feel warm, funny, and lighter just by being yourself.
+            <br><br>
+            Thank you for every laugh, every cute rant, every shared treat, and every moment you stayed by my side. Going into this new year, my favorite plan is still the same: choosing you, caring for you, annoying you a little, and loving you a whole lot more every single day.
+            <br><br>
+            May 2027 bring you endless smiles, peace, and everything your heart wishes for—with me right beside you.
+          </p>
+          <p class="font-hand" style="font-size: 22px; color: #be185d; margin-top: 14px; text-align: right;">
+            Forever yours ❤️
+          </p>
         </div>
-    </section>
+        <button id="to-finale-btn" class="btn" type="button">See Your Final Surprise 🎆</button>
+      </div>
+    </div>
+  </section>
 
-    <!-- ==================== STAGE 2: CATCH THE FLOWERS ==================== -->
-    <section id="stage-2" class="screen">
-        <div class="flower-header">
-            🌸 Flowers Caught: <span id="flower-counter">0</span> / 5
-        </div>
-        <p id="flower-subtitle" style="margin: 0 0 0.65rem 0; font-weight: 700; color: #be123c; font-size: 0.95rem; text-align: center; position: relative; z-index: 20;">
-            Catch the running flowers! They're a little shy 🤭
-        </p>
+  <!-- Slide 6: Grand Finale Fireworks -->
+  <section id="screen-6" class="screen">
+    <canvas id="fw-canvas"></canvas>
+    <div class="finale-content">
+      <div class="finale-text font-hand">
+        Happy New Year 2027,<br>
+        my soul,<br>
+        my heart,<br>
+        my home,<br>
+        my peace,<br>
+        my sunshine,<br>
+        my favorite person,<br>
+        my sweetest girl,<br>
+        my kindest soul,<br>
+        my cutest kuchupuchuuu,<br>
+        my safe place,<br>
+        my whole world,<br>
+        my forever. ❤️
+      </div>
+      <p style="margin-top: 16px; font-size: 12px; color: rgba(255,255,255,0.65);">
+        (Tap anywhere on the sky to launch more fireworks ✨)
+      </p>
+    </div>
+  </section>
 
-        <div id="flower-arena"></div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // --- Gentle Soothing Felt-Piano Audio ---
+      let audioCtx = null;
+      let masterGain = null;
+      let musicTimer = null;
+      let isPlaying = false;
+      const musicBtn = document.getElementById('music-btn');
 
-        <button id="btn-to-stage-3" type="button" class="btn-primary hidden">
-            Next Surprise →
-        </button>
-    </section>
+      function initAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          audioCtx = new AC();
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.value = 900;
+          filter.Q.value = 0.7;
 
-    <!-- ==================== STAGE 3: POP THE HEART BALLOONS ==================== -->
-    <section id="stage-3" class="screen">
-        <div class="card">
-            <p style="font-size: 0.75rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #f43f5e; margin: 0 0 0.3rem 0;">
-                Stage 3 • <span id="balloon-counter">0</span> / 4 Popped
-            </p>
-            <h2 class="font-display" style="font-size: 1.75rem; color: #e11d48; margin: 0 0 0.35rem 0;">
-                Pop the Heart Balloons!
-            </h2>
-            <p style="font-size: 0.92rem; color: #64748b; margin: 0; font-weight: 600;">
-                Each heart holds a special promise for you 💌
-            </p>
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = 0.14;
+          filter.connect(masterGain);
+          masterGain.connect(audioCtx.destination);
+          masterGain._filter = filter;
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      }
 
-            <div class="balloon-grid">
-                <button type="button" class="balloon-btn" data-index="0">
-                    <span class="balloon-icon">💖</span>
-                    <span style="font-size: 0.82rem; color: #e11d48; font-weight: 700; margin-top: 0.25rem;">Promise #1</span>
-                </button>
-                <button type="button" class="balloon-btn" data-index="1">
-                    <span class="balloon-icon">💗</span>
-                    <span style="font-size: 0.82rem; color: #e11d48; font-weight: 700; margin-top: 0.25rem;">Promise #2</span>
-                </button>
-                <button type="button" class="balloon-btn" data-index="2">
-                    <span class="balloon-icon">💓</span>
-                    <span style="font-size: 0.82rem; color: #e11d48; font-weight: 700; margin-top: 0.25rem;">Promise #3</span>
-                </button>
-                <button type="button" class="balloon-btn" data-index="3">
-                    <span class="balloon-icon">💝</span>
-                    <span style="font-size: 0.82rem; color: #e11d48; font-weight: 700; margin-top: 0.25rem;">Promise #4</span>
-                </button>
-            </div>
+      function playNote(freq, duration) {
+        if (!audioCtx || !masterGain) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const env = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        env.gain.setValueAtTime(0.0001, now);
+        env.gain.linearRampToValueAtTime(0.32, now + 0.18);
+        env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(env);
+        env.connect(masterGain._filter);
+        osc.start(now);
+        osc.stop(now + duration + 0.1);
+      }
 
-            <button id="btn-to-stage-4" type="button" class="btn-primary hidden">
-                Next →
-            </button>
-        </div>
-    </section>
+      // Warm Fmaj7 -> Em7 -> Dm7 -> Cmaj7 progression
+      const chords = [
+        [174.61, 220.00, 261.63, 329.63],
+        [164.81, 196.00, 246.94, 293.66],
+        [146.83, 174.61, 220.00, 261.63],
+        [130.81, 164.81, 196.00, 246.94]
+      ];
+      let step = 0;
+let ytPlayer = null;
+let ytReady = false;
+const YT_VIDEO_ID = 'HF-4MEkBvDQ';
+const YT_START = 31; // 0:31
+const YT_END = 90;   // 1:30
 
-    <!-- Promise Modal Card -->
-    <div id="promise-modal" role="dialog" aria-modal="true">
-        <div class="promise-card">
-            <div style="font-size: 2.3rem; margin-bottom: 0.35rem;">💖</div>
-            <p id="promise-title" style="font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #f43f5e; margin: 0 0 0.7rem 0;">
-                Promise #1
-            </p>
-            <p id="promise-text" style="font-size: 1.02rem; line-height: 1.6; color: #4c1d24; font-weight: 600; margin: 0 0 1.3rem 0;"></p>
-            <button id="btn-close-promise" type="button" class="btn-primary" style="padding: 0.75rem 1.75rem; font-size: 0.95re
+window.onYouTubeIframeAPIReady = function () {
+  ytPlayer = new YT.Player('yt-player', {
+    height: '1',
+    width: '1',
+    videoId: YT_VIDEO_ID,
+    playerVars: {
+      autoplay: 0,
+      controls: 0,
+      start: YT_START,
+      end: YT_END,
+      playsinline: 1,
+      rel: 0
+    },
+    events: {
+      onReady: function () {
+        ytReady = true;
+      },
+      onStateChange: function (event) {
+        if (event.data === YT.PlayerState.ENDED && isPlaying) {
+          ytPlayer.seekTo(YT_START);
+          ytPlayer.playVideo();
+        }
+      }
+    }
+  });
+};
+
+function startMusic() {
+  isPlaying = true;
+  musicBtn.textContent = '🔊 Mute';
+  if (ytReady && ytPlayer) {
+    ytPlayer.seekTo(YT_START);
+    ytPlayer.playVideo();
+  }
+}
+
+function stopMusic() {
+  isPlaying = false;
+  musicBtn.textContent = '🎵 Play Music';
+  if (ytReady && ytPlayer) {
+    ytPlayer.pauseVideo();
+  }
+}
+
+      musicBtn.addEventListener('click', function () {
+        if (isPlaying) stopMusic();
+        else startMusic();
+      });
+
+      // --- Screen Navigation ---
+      function showScreen(num) {
+        document.querySelectorAll('.screen').forEach(function (s) {
+          s.classList.remove('active');
+        });
+        const target = document.getElementById('screen-' + num);
+        if (target) target.classList.add('active');
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 1500);
+      }
+
+      // Slide 1
+      document.getElementById('start-btn').addEventListener('click', function () {
+        startMusic();
+        showScreen(2);
+        initFlowers();
+      });
+
+      // Slide 2: Fast Running Flowers
+      let flowerCaught = 0;
+      let flowerLoop = null;
+      const compliments = ['So cute!', 'Your smile!', 'Got one! 🌸', 'Nice catch!', 'My Princess!'];
+      const flowerEmojis = ['🌸', '🌷', '🌺', '🌹', '🌻'];
+
+      function initFlowers() {
+        const arena = document.getElementById('flower-arena');
+        arena.innerHTML = '';
+        flowerCaught = 0;
+        document.getElementById('flower-count').textContent = '0';
+
+        function moveFlower(el) {
+          const maxX = Math.max(20, arena.clientWidth - 52);
+          const maxY = Math.max(20, arena.clientHeight - 52);
+          el.style.left = Math.floor(Math.random() * maxX) + 'px';
+          el.style.top = Math.floor(Math.random() * maxY) + 'px';
+        }
+
+        flowerEmojis.forEach(function (emoji, idx) {
+          const el = document.createElement('div');
+          el.className = 'flower';
+          el.textContent = emoji;
+          arena.appendChild(el);
+          moveFlower(el);
+
+          el.addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (el.dataset.caught) return;
+            el.dataset.caught = '1';
+            el.style.transform = 'scale(1.5)';
+            el.style.opacity = '0';
+            setTimeout(() => el.remove(), 180);
+            showToast(compliments[idx] || 'Yay!');
+            flowerCaught++;
+            document.getElementById('flower-count').textContent = String(flowerCaught);
+            if (flowerCaught >= 5) {
+              if (flowerLoop) clearInterval(flowerLoop);
+              setTimeout(() => showScreen(3), 700);
+            }
+          });
+        });
+
+        if (flowerLoop) clearInterval(flowerLoop);
+        flowerLoop = setInterval(function () {
+          arena.querySelectorAll('.flower').forEach(function (el) {
+            if (!el.dataset.caught) moveFlower(el);
+          });
+        }, 880);
+      }
+
+      // Slide 3: Balloons & Promises
+      const promises = [
+        'I promise to always keep you stocked with waffles, pizza, and cold coffee😋—and to never ask, "pillu tula kharach khaych aahe ka🫣?" when you\'re craving a treat. (tumchya treat madhun chupke chupke thoda thoda mi pn khanar haan🤭.)',
+        'I promise ki majhi life kiti zari busy zhali tari suddha you will come first,still you will be my 1st priority!🥰',
+        'I promise to always listen your stories, your rants, and your late night thoughts with my full attention🥹, even when tumhi ikda sangitleli story prt sangt asshyal tri suddha, even if I\'m fighting for my life I\'ll try to stay awake. i\'m stuck with you as your permanent therapist, cheerleader and No.1 fan.',
+        'I promise to love💋 you on the easy days, hold you on the hard days, and still laugh at your most bkwas and panchat jokes!😭 Out of all 365 days ahead, I promise to choose you, and keep choosing you❤️—(even when tumhi majhe blanket chorla tari suddha)'
+      ];
+      let poppedCount = 0;
+
+      document.querySelectorAll('.balloon').forEach(function (b) {
+        b.addEventListener('click', function () {
+          const idx = Number(b.dataset.idx);
+          if (!b.classList.contains('popped')) {
+            b.classList.add('popped');
+            b.innerHTML = '💌<br><span>Read</span>';
+            poppedCount++;
+            if (poppedCount >= 4) {
+              document.getElementById('to-s4-btn').style.display = 'inline-block';
+            }
+          }
+          document.getElementById('modal-title').textContent = 'Promise #' + (idx + 1);
+          document.getElementById('modal-text').textContent = promises[idx];
+          document.getElementById('promise-modal').classList.add('open');
+        });
+      });
+
+      document.getElementById('close-modal').addEventListener('click', function () {
+        document.getElementById('promise-modal').classList.remove('open');
+      });
+
+      document.getElementById('to-s4-btn').addEventListener('click', function () {
+        showScreen(4);
+      });
+
+      // Slide 4: Dodge messages
+      const dodgeLines = [
+        'Not allowed,bebuu🤭',
+        'Aaa aa aa you are not allowed to say no😏!',
+        'Aap nahi-nahi bol skte😛',
+        'Mann bhi jaoo, mele kuchupuchuu🥺'
+      ];
+      let dodgeIdx = 0;
+      const noBtn = document.getElementById('no-btn');
+      noBtn.addEventListener('click', function () {
+        document.getElementById('dodge-msg').textContent = dodgeLines[dodgeIdx % dodgeLines.length];
+        dodgeIdx++;
+        const dx = (Math.random() - 0.5) * 90;
+        const dy = (Math.random() - 0.5) * 50;
+        noBtn.style.left = dx + 'px';
+        noBtn.style.top = dy + 'px';
+      });
+
+      document.getElementById('yes-btn').addEventListener('click', function () {
+        showScreen(5);
+      });
+
+      // Slide 5: Love Letter
+      document.getElementById('open-letter-btn').addEventListener('click', function () {
+        document.getElementById('envelope-wrap').style.display = 'none';
+        document.getElementById('letter-wrap').style.display = 'block';
+      });
+
+      document.getElementById('to-finale-btn').addEventListener('click', function () {
+        showScreen(6);
+        startFireworks();
+      });
+
+      // Slide 6: Fireworks
+      function startFireworks() {
+        const canvas = document.getElementById('fw-canvas');
+        const ctx = canvas.getContext('2d');
+        function resize() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        const particles = [];
+        const colors = ['#f472b6', '#fb7185', '#fcd34d', '#a78bfa', '#67e8f9', '#ffffff'];
+
+        function burst(x, y) {
+          for (let i = 0; i < 42; i++) {
+            const angle = (Math.PI * 2 * i) / 42 + Math.random() * 0.2;
+            const speed = 1.8 + Math.random() * 3.8;
+            particles.push({
+              x, y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              alpha: 1,
+              color: colors[Math.floor(Math.random() * colors.length)]
+            });
+          }
+        }
+
+        canvas.addEventListener('click', function (e) {
+          burst(e.clientX, e.clientY);
+        });
+
+        setInterval(() => {
+          burst(Math.random() * canvas.width, Math.random() * canvas.height * 0.65);
+        }, 950);
+
+        function animate() {
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.2)';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.04;
+            p.alpha -= 0.015;
+            if (p.alpha <= 0) {
+              particles.splice(i, 1);
+            } else {
+              ctx.globalAlpha = p.alpha;
+              ctx.fillStyle = p.color;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+          ctx.globalAlpha = 1;
+          requestAnimationFrame(animate);
+        }
+        animate();
+      }
+    });
+  </script>
+</body>
+</html>
